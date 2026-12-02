@@ -92,7 +92,7 @@ export default function ImpressumPage() {
             </h2>
             <div className="text-sm font-light leading-relaxed" style={{ color: 'var(--color-text-light)' }}>
               <strong style={{ color: 'var(--color-text-core)', fontWeight: 500 }}>liveTour Immobilienmarketing GmbH</strong><br />
-              Maurerstrasse 8<br />
+              Wellhauserweg 41a<br />
               8500 Frauenfeld<br />
               Schweiz<br />
               <br />

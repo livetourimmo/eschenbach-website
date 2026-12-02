@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { Bus, Train, Route, GraduationCap, TreePine, Waves, ShoppingBag, Leaf, MapPin } from 'lucide-react'
 import ScrollReveal from '@/components/ScrollReveal'
-import AtlistMap from '@/components/AtlistMap'
+import Lagekarte from '@/components/Lagekarte'
 import ContactSection from '@/components/ContactSection'
 import { seitenMetadaten } from '@/lib/seo'
 
@@ -77,7 +77,7 @@ export default function LagePage() {
         <div className="max-w-6xl mx-auto px-6 md:px-12">
           <ScrollReveal>
             <span className="label-tag mb-6 block">Interaktive Karte</span>
-            <AtlistMap />
+            <Lagekarte />
             <p className="text-xs mt-3" style={{ color: 'var(--color-contrast)' }}>
               Rapperswilerstrasse 11, 8733 Eschenbach SG
             </p>

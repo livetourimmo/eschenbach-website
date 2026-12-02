@@ -5,7 +5,11 @@ import Link from 'next/link'
 
 const STORAGE_KEY = 'eschen11-karte-laden'
 
-export default function AtlistMap() {
+// Lagekarte von liveTour (map.livetour.ch, seit 2026-12-02 statt Atlist).
+// Geladen erst nach Klick auf «Karte laden»; die Wahl merkt sich der Browser.
+const KARTEN_URL = 'https://map.livetour.ch/k/eschen11'
+
+export default function Lagekarte() {
   const [loaded, setLoaded] = useState(false)
 
   useEffect(() => {
@@ -36,23 +40,13 @@ export default function AtlistMap() {
     >
       {loaded ? (
         <iframe
-          src="https://my.atlist.com/map/547d31ae-560c-4465-9043-0a52f9b6f6be?share=true&marker_id=23e3397c-f4ef-4200-8bdb-074340568aa8&zoom=15&modal_open=false"
-          allow="geolocation 'self' https://my.atlist.com"
+          src={KARTEN_URL}
+          allow="fullscreen"
           width="100%"
           height="100%"
           loading="lazy"
-          frameBorder="0"
-          scrolling="no"
-          allowFullScreen
-          id="atlist-embed"
-          title="Lage Eschen 11, Rapperswilerstrasse 11, Eschenbach"
-          style={{
-            width: '100%',
-            height: '100%',
-            border: 'none',
-            // greedy gesture handling via CSS, prevents accidental map zoom on scroll
-            touchAction: 'pan-x pan-y',
-          }}
+          title="Lagekarte Eschen 11, Rapperswilerstrasse 11, Eschenbach"
+          style={{ width: '100%', height: '100%', border: 'none', display: 'block' }}
         />
       ) : (
         <div
@@ -73,9 +67,10 @@ export default function AtlistMap() {
             className="max-w-md text-sm font-light leading-relaxed mb-6"
             style={{ color: 'var(--color-text-light)' }}
           >
-            Die Karte wird vom Anbieter Atlist bereitgestellt und basiert auf Google Maps. Beim
-            Laden werden Daten wie Ihre IP-Adresse an Atlist und Google übermittelt, auch in die
-            USA. Weitere Informationen finden Sie in der{' '}
+            Die Lagekarte von liveTour wird von map.livetour.ch (bereitgestellt über Vercel, USA)
+            geladen, die Kartengrundlage von swisstopo. Dabei wird Ihre IP-Adresse an diese Server
+            übermittelt. Die Karte setzt keine Cookies und enthält kein Tracking. Weitere
+            Informationen finden Sie in der{' '}
             <Link href="/datenschutz" style={{ color: 'var(--color-accent)' }}>
               Datenschutzerklärung
             </Link>

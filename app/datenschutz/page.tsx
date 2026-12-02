@@ -154,16 +154,12 @@ export default function DatenschutzPage() {
             </p>
             <p className="mt-3">
               Auf der Seite «Lage» zeigen wir die interaktive Lagekarte der liveTour
-              Immobilienmarketing GmbH, Frauenfeld (map.livetour.ch). Sie wird über Vercel Inc., USA,
-              bereitgestellt; Kartenkacheln und Schriften stammen vom Bundesamt für Landestopografie
-              swisstopo, die Ortsangaben aus OpenStreetMap und vom Bundesamt für Verkehr (BAV). Die
-              Karte wird erst geladen, wenn Sie auf «Karte laden» klicken. Erst dann werden Daten
-              wie Ihre IP-Adresse und Browserangaben an map.livetour.ch (Vercel) und swisstopo
-              übermittelt. Die Karte setzt keine Cookies, verwendet kein Tracking und bindet keine
-              Dienste von Google ein. Damit die Karte bei späteren
-              Besuchen direkt angezeigt wird, speichern wir Ihre Auswahl im lokalen Speicher Ihres
-              Browsers (localStorage). Sie können diesen Eintrag jederzeit über die
-              Browsereinstellungen löschen.
+              Immobilienmarketing GmbH, Frauenfeld (map.livetour.ch, Hosting bei Vercel Inc., USA).
+              Sie wird beim Aufruf der Seite direkt geladen. Die Kartenkacheln und Schriften stammen
+              vom Bundesamt für Landestopografie swisstopo (vectortiles.geo.admin.ch), die
+              Ortsangaben aus OpenStreetMap und vom Bundesamt für Verkehr (BAV). Dabei wird technisch
+              Ihre IP-Adresse an map.livetour.ch und swisstopo übermittelt. Die Karte setzt keine
+              Cookies, verwendet kein Tracking und bindet keine Dienste von Google ein.
             </p>
           </Section>
 

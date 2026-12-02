@@ -60,7 +60,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="de-CH" className={`h-full ${inter.variable} ${playfairDisplay.variable}`}>
+    <html lang="de-CH" className={`h-full ${inter.variable} ${playfairDisplay.variable}`} suppressHydrationWarning>
       <head>
         <GoogleTag />
       </head>

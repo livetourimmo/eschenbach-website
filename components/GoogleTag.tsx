@@ -5,6 +5,8 @@ import { STATISTIK_KEY } from '@/lib/statistik'
 // Zustimmung setzt Google keine Cookies und sendet nur cookielose Signale.
 // Ein früher gespeicherter Entscheid wird sofort übernommen; spätere
 // Änderungen meldet components/Statistik.tsx. Werbefunktionen bleiben aus.
+// Liegt schon ein Entscheid vor, markiert das Skript <html data-statistik>,
+// damit das Banner (components/StatistikBanner.tsx) gar nicht erst erscheint.
 export default function GoogleTag() {
   const messId = process.env.NEXT_PUBLIC_GA_ID
   if (!messId) return null
@@ -12,7 +14,11 @@ export default function GoogleTag() {
   const einrichten = `window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 var statistik = false;
-try { statistik = localStorage.getItem(${JSON.stringify(STATISTIK_KEY)}) === 'ja'; } catch (e) {}
+try {
+  var entscheid = localStorage.getItem(${JSON.stringify(STATISTIK_KEY)});
+  statistik = entscheid === 'ja';
+  if (entscheid === 'ja' || entscheid === 'nein') document.documentElement.setAttribute('data-statistik', 'entschieden');
+} catch (e) {}
 gtag('consent', 'default', {
   ad_storage: 'denied',
   ad_user_data: 'denied',

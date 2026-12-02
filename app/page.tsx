@@ -28,7 +28,8 @@ export default function HomePage() {
           src="/bilder/4K_Aussen1_v2.png"
           alt="Eschen 11, Mehrfamilienhaus Rapperswilerstrasse 11"
           fill
-          priority
+          preload
+          fetchPriority="high"
           className="object-cover"
           style={{ opacity: 0.75 }}
           sizes="100vw"

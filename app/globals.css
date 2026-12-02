@@ -252,3 +252,7 @@ p {
   box-shadow: 0 1px 0 rgba(82,68,52,0.08);
 }
 
+
+/* Statistik-Banner: steht im ausgelieferten HTML; bei schon gespeichertem
+   Entscheid (Inline-Skript in GoogleTag setzt data-statistik) ausgeblendet. */
+html[data-statistik="entschieden"] .statistik-banner { display: none; }

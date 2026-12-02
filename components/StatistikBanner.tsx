@@ -5,7 +5,6 @@ import Link from 'next/link'
 import {
   EINSTELLUNGEN_EVENT,
   gaAktiv,
-  statistikLesen,
   statistikSpeichern,
   type StatistikEntscheid,
 } from '@/lib/statistik'
@@ -13,31 +12,35 @@ import {
 // Fragt einmal nach der Statistik (Google Analytics). Beide Knöpfe sind
 // gleichwertig; über «Datenschutz-Einstellungen» in der Fusszeile erscheint
 // der Hinweis erneut.
+//
+// Das Banner steht schon im ausgelieferten HTML (Ladezeit: es erscheint mit dem
+// ersten Bild statt erst nach allen Skripten). Wer schon entschieden hat, sieht
+// es nicht: das Inline-Skript in components/GoogleTag.tsx setzt dann
+// <html data-statistik="entschieden">, und globals.css blendet es aus.
 export default function StatistikBanner() {
-  const [sichtbar, setSichtbar] = useState(false)
+  // 'start': wie ausgeliefert (CSS entscheidet), 'offen': über die
+  // Datenschutz-Einstellungen geöffnet, 'zu': entschieden.
+  const [zustand, setZustand] = useState<'start' | 'offen' | 'zu'>('start')
 
   useEffect(() => {
     if (!gaAktiv) return
-    const timer = window.setTimeout(() => setSichtbar(statistikLesen() === null), 0)
-    const oeffnen = () => setSichtbar(true)
+    const oeffnen = () => setZustand('offen')
     window.addEventListener(EINSTELLUNGEN_EVENT, oeffnen)
-    return () => {
-      window.clearTimeout(timer)
-      window.removeEventListener(EINSTELLUNGEN_EVENT, oeffnen)
-    }
+    return () => window.removeEventListener(EINSTELLUNGEN_EVENT, oeffnen)
   }, [])
 
   function entscheiden(wert: StatistikEntscheid) {
     statistikSpeichern(wert)
-    setSichtbar(false)
+    document.documentElement.setAttribute('data-statistik', 'entschieden')
+    setZustand('zu')
   }
 
-  if (!sichtbar) return null
+  if (!gaAktiv || zustand === 'zu') return null
 
   return (
     <aside
       aria-label="Datenschutz-Einstellungen"
-      className="fixed inset-x-0 bottom-0 z-50 p-4 md:p-6"
+      className={`fixed inset-x-0 bottom-0 z-50 p-4 md:p-6 ${zustand === 'start' ? 'statistik-banner' : ''}`}
     >
       <div
         className="mx-auto max-w-4xl rounded-lg p-5 md:p-6 flex flex-col md:flex-row md:items-center gap-4 md:gap-6"

@@ -44,6 +44,38 @@ export default function HomePage() {
           }}
         />
 
+        {/* Coming soon, oben rechts */}
+        <div className="absolute inset-x-0 top-24 md:top-32 z-10">
+          <div className="max-w-6xl mx-auto px-6 md:px-12 flex justify-end">
+            <div
+              className="select-none flex items-center justify-center rounded-full w-32 h-32 md:w-48 md:h-48"
+              style={{
+                background: 'var(--color-accent)',
+                transform: 'rotate(-10deg)',
+                boxShadow: '0 10px 30px rgba(0,0,0,0.35)',
+              }}
+            >
+              <div
+                className="flex flex-col items-center justify-center rounded-full"
+                style={{
+                  width: 'calc(100% - 14px)',
+                  height: 'calc(100% - 14px)',
+                  border: '1px solid rgba(246,245,242,0.55)',
+                  color: '#f6f5f2',
+                  fontFamily: 'var(--font-serif)',
+                  fontStyle: 'italic',
+                  fontSize: 'clamp(1.3rem, 3vw, 1.95rem)',
+                  lineHeight: 1.05,
+                  textAlign: 'center',
+                }}
+              >
+                <span>Coming</span>
+                <span>soon</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <div className="relative z-10 max-w-6xl mx-auto px-6 md:px-12 pb-6 md:pb-28 w-full">
           <div className="max-w-3xl">
             <span
